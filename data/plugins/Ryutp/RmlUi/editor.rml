@@ -1,0 +1,203 @@
+<!-- The visual editor (source/plugins/Ryutp/RmlUi/editor/RmlUiEditor.cpp).
+     The edited document is rendered under this one, in the middle area. -->
+<rml>
+<head>
+    <title>RmlUi editor</title>
+    <link type="text/rcss" href="editor.rcss"/>
+</head>
+<body data-model="ui" data-event-mousemove="pointer_move(ev.mouse_x, ev.mouse_y)" data-event-mouseup="pointer_up(ev.mouse_x, ev.mouse_y)">
+    <div id="toolbar">
+        <button data-event-click="new_file">New…</button>
+        <button data-event-click="open_file">Open…</button>
+        <span class="file">{{file}}</span><span class="dirty" data-if="dirty">*</span>
+        <span class="separator"/>
+        <button data-event-click="save" data-class-disabled="!dirty">Save</button>
+        <button data-event-click="undo" data-class-disabled="!can_undo">Undo</button>
+        <button data-event-click="redo" data-class-disabled="!can_redo">Redo</button>
+        <span class="separator"/>
+        <button data-event-click="toggle_play" data-class-on="play">{{play ? 'Stop' : 'Play'}}</button>
+        <span class="separator"/>
+        <span class="tool-label">Screen</span>
+        <select class="tool" data-value="screen">
+            <option value="fit">Fit</option><option value="1280x720">1280 x 720</option><option value="1600x900">1600 x 900</option>
+            <option value="1920x1080">1920 x 1080</option><option value="2560x1440">2560 x 1440</option>
+            <option value="3440x1440">3440 x 1440 (21:9)</option><option value="1024x768">1024 x 768 (4:3)</option>
+            <option value="1080x1920">1080 x 1920 (portrait)</option>
+        </select>
+        <span class="tool-label">Ref</span>
+        <select class="tool" data-value="reference">
+            <option value="">none</option><option value="1280x720">1280 x 720</option>
+            <option value="1920x1080">1920 x 1080</option><option value="2560x1440">2560 x 1440</option>
+        </select>
+        <span class="zoom">{{zoom}}</span>
+        <span class="separator"/>
+        <button data-event-click="open_settings">Settings</button>
+        <span class="status">{{status}}</span>
+    </div>
+
+    <div id="left" class="panel">
+        <div class="panel-head">
+            <span class="head-title">Hierarchy</span>
+            <button class="add" data-event-click="toggle_add_menu" data-class-on="add_menu_open">+ Add</button>
+        </div>
+        <div id="tree">
+            <div class="row" data-for="row : tree" data-class-selected="row.selected"
+                 data-style-padding-left="(row.depth * 12 + 6) + 'dp'"
+                 data-event-mousedown="tree_down(row.node, ev.mouse_x, ev.mouse_y, ev.button)">{{row.label}}</div>
+        </div>
+        <div class="muted">Right click: duplicate, delete, wrap, units, presets.</div>
+    </div>
+
+    <div id="right" class="panel">
+        <div class="muted" data-if="!has_selection">Select an element on the canvas or in the hierarchy.</div>
+        <div data-if="has_selection">
+            <div class="crumbs">
+                <span class="crumb" data-for="c : crumbs" data-class-last="c.last" data-event-click="select(c.node)">{{c.label}}<span class="crumb-sep" data-if="!c.last"> › </span></span>
+            </div>
+            <div class="muted hint-line">Esc selects the parent · click inside the selection to go deeper</div>
+            <div class="prop"><span class="prop-label">id</span><input class="text" type="text" data-value="element_id"/></div>
+            <div class="prop"><span class="prop-label">class</span><input class="text" type="text" data-value="classes"/></div>
+            <div class="chips" data-if="known_classes.size > 0">
+                <span class="chip" data-for="c, i : known_classes" data-class-on="c.on" data-event-click="toggle_class(i)">{{c.name}}</span>
+            </div>
+
+            <div data-if="is_body">
+                <div class="title">Style sheets</div>
+                <div class="sheet" data-for="sheet, i : sheets">
+                    <span class="sheet-name">{{sheet.href}}</span>
+                    <button class="small" data-event-click="remove_sheet(i)">×</button>
+                </div>
+                <div class="muted" data-if="sheets.size == 0">No style sheet linked yet. Rules can also go in a &lt;style&gt; block of &lt;head&gt;.</div>
+                <button data-event-click="add_sheet">Link existing…</button>
+                <button data-event-click="new_sheet">New…</button>
+                <button data-event-click="add_control_styles">Add control styles</button>
+                <div class="muted">Write the rules in a text editor; the canvas reloads when the file is saved. Classes from the sheets appear as chips under "class". "Add control styles" puts a basic look for text fields, check boxes, sliders, lists and tabs into &lt;head&gt; (RmlUi has none).</div>
+            </div>
+            <div class="prop" data-if="has_text"><span class="prop-label">text</span><input class="text" type="text" data-value="text"/></div>
+
+            <div data-for="prop, i : properties">
+                <div class="title" data-if="prop.header != ''">{{prop.header}}</div>
+                <div class="prop" data-class-from-style="prop.from_style">
+                    <span class="prop-label" data-class-set="prop.is_set">{{prop.label}}</span>
+                    <select data-if="prop.kind == 'enum'" data-value="prop.value">
+                        <option data-for="o : prop.options" data-attr-value="o.value">{{o.label}}</option>
+                    </select>
+                    <div class="length" data-if="prop.kind == 'length'">
+                        <input class="text" type="text" data-value="prop.number"/>
+                        <select class="unit" data-value="prop.unit">
+                            <option value="">—</option><option value="dp">dp</option><option value="px">px</option>
+                            <option value="%">%</option><option value="em">em</option><option value="auto">auto</option>
+                        </select>
+                    </div>
+                    <div class="color" data-if="prop.kind == 'color'">
+                        <div class="swatch" data-style-background-color="prop.swatch"/>
+                        <input class="text" type="text" data-value="prop.value"/>
+                    </div>
+                    <input data-if="prop.kind == 'number'" class="text" type="text" data-value="prop.value"/>
+                    <button class="reset" data-if="prop.is_set" data-event-click="reset_property(i)">×</button>
+                </div>
+            </div>
+
+            <div class="title clickable" data-event-click="toggle_advanced">{{show_advanced ? '-' : '+'}} Advanced: attributes</div>
+            <div data-if="show_advanced">
+                <div class="attribute" data-for="attribute, i : attributes">
+                    <span class="attribute-name">{{attribute.name}}</span>
+                    <input class="text" type="text" data-value="attribute.value"/>
+                    <span class="attribute-buttons">
+                        <button class="small" data-if="attribute.browsable" data-event-click="browse_attribute(i)">…</button>
+                        <button class="small" data-event-click="remove_attribute(i)">×</button>
+                    </span>
+                </div>
+                <div class="attribute">
+                    <input class="text attribute-name" type="text" data-value="new_name"/>
+                    <input class="text" type="text" data-value="new_value"/>
+                    <span class="attribute-buttons"><button class="small" data-event-click="add_attribute">+</button></span>
+                </div>
+                <div class="muted">New attribute: name on the left, value on the right.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Over the canvas: takes the mouse while editing (not in play mode). -->
+    <div id="catcher" data-if="!play" data-event-mousedown="pointer_down(ev.mouse_x, ev.mouse_y, ev.button)"></div>
+    <div id="screen-frame" data-style-left="canvas_x + 'px'" data-style-top="canvas_y + 'px'"
+         data-style-width="canvas_w + 'px'" data-style-height="canvas_h + 'px'"></div>
+    <div id="hover" data-if="hover_visible"
+         data-style-left="hover_x + 'px'" data-style-top="hover_y + 'px'" data-style-width="hover_w + 'px'" data-style-height="hover_h + 'px'"></div>
+    <div id="guide-x" data-if="guide_x_visible"
+         data-style-left="guide_x + 'px'" data-style-top="guide_x_from + 'px'" data-style-height="guide_x_size + 'px'"></div>
+    <div id="guide-y" data-if="guide_y_visible"
+         data-style-top="guide_y + 'px'" data-style-left="guide_y_from + 'px'" data-style-width="guide_y_size + 'px'"></div>
+    <div id="selection" data-if="box_visible"
+         data-style-left="box_x + 'px'" data-style-top="box_y + 'px'" data-style-width="box_w + 'px'" data-style-height="box_h + 'px'">
+        <div id="resize" data-event-mousedown="resize_start(ev.mouse_x, ev.mouse_y)"></div>
+    </div>
+    <div id="measure" data-if="measure != ''" data-style-left="measure_x + 'px'" data-style-top="measure_y + 'px'">{{measure}}</div>
+    <div id="drop" data-if="drop_visible" data-class-inside="drop_inside"
+         data-style-left="drop_x + 'px'" data-style-top="drop_y + 'px'" data-style-width="drop_w + 'px'" data-style-height="drop_h + 'px'"></div>
+    <div id="ghost" data-if="ghost != ''" data-style-left="ghost_x + 'px'" data-style-top="ghost_y + 'px'">{{ghost}}</div>
+
+    <!-- "+ Add": the element menu. Click an item to add it, or drag it onto the canvas / hierarchy. -->
+    <div id="add-menu" data-if="add_menu_open">
+        <input class="text" type="text" data-value="palette_filter"/>
+        <div class="muted hint-line">Type to filter · click to add · drag to place</div>
+        <div id="palette">
+            <div data-for="item, i : palette">
+                <div class="group" data-if="item.header != ''">{{item.header}}</div>
+                <div class="menu-item" data-event-mousedown="palette_down(i, ev.mouse_x, ev.mouse_y)">
+                    {{item.label}}<span class="item-hint">{{item.hint}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right click menu. -->
+    <div id="context-menu" data-if="menu_open" data-style-left="menu_x + 'px'" data-style-top="menu_y + 'px'">
+        <div class="menu-row" data-for="m, i : menu" data-class-separated="m.separator" data-event-click="menu_pick(i)">
+            {{m.label}}<span class="shortcut">{{m.shortcut}}</span>
+        </div>
+    </div>
+
+    <div class="backdrop" data-if="prompt_open">
+        <div class="dialog">
+            <div class="title">{{prompt_title}}</div>
+            <div class="muted">{{prompt_hint}}</div>
+            <input class="text" type="text" data-value="prompt_value"/>
+            <div class="dialog-buttons">
+                <button data-event-click="prompt_cancel">Cancel</button>
+                <button class="primary" data-event-click="prompt_ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="backdrop" data-if="settings_open">
+        <div class="dialog">
+            <div class="title">Settings</div>
+            <div class="prop">
+                <span class="prop-label">default unit</span>
+                <select data-value="default_unit"><option value="dp">dp (scales with the UI)</option><option value="px">px</option></select>
+            </div>
+            <div class="prop"><span class="prop-label">snapping</span><input type="checkbox" data-checked="snapping"/></div>
+            <div class="prop">
+                <span class="prop-label">snap distance</span>
+                <select data-value="snap_distance">
+                    <option value="3">3 px</option><option value="6">6 px</option><option value="10">10 px</option><option value="16">16 px</option>
+                </select>
+            </div>
+            <div class="muted">New elements, and dragged lengths that have no unit yet, use the default unit. Alt inverts snapping while dragging. Kept between runs.</div>
+            <div class="dialog-buttons"><button class="primary" data-event-click="close_settings">Done</button></div>
+        </div>
+    </div>
+
+    <div id="picker-backdrop" data-if="picker_open">
+        <div id="picker">
+            <div class="title">{{picker_title}}</div>
+            <input class="text search" type="text" data-value="picker_filter"/>
+            <div id="files">
+                <div class="file-row" data-for="f, i : picker_files" data-event-click="pick(i)">{{f.path}}</div>
+            </div>
+            <div class="picker-footer"><span class="muted">{{picker_note}}</span><button data-event-click="close_picker">Cancel</button></div>
+        </div>
+    </div>
+</body>
+</rml>

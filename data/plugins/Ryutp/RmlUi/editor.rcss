@@ -1,0 +1,192 @@
+* { box-sizing: border-box; }
+div, p { display: block; }
+body {
+    width: 100%; height: 100%; margin: 0;
+    font-family: Noto Sans; font-size: 13dp; line-height: 1.35; color: #e7edf8;
+}
+
+/* Scrollbars must be styled in RmlUi: unstyled ones take the content's width. */
+scrollbarvertical { width: 8dp; margin-left: 2dp; }
+scrollbarvertical slidertrack { background-color: transparent; }
+scrollbarvertical sliderbar { background-color: #2f3a52; border-radius: 4dp; min-height: 24dp; }
+scrollbarvertical sliderbar:hover { background-color: #45536f; }
+scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc { height: 0; }
+scrollbarhorizontal { height: 8dp; }
+scrollbarhorizontal sliderbar { background-color: #2f3a52; border-radius: 4dp; }
+scrollbarhorizontal sliderarrowdec, scrollbarhorizontal sliderarrowinc { width: 0; }
+
+/* Sizes of the panels are mirrored in RmlUiEditor::layout(). */
+#toolbar {
+    position: absolute; left: 0; right: 0; top: 0; height: 40dp;
+    display: flex; align-items: center; gap: 6dp; padding: 0 10dp;
+    background-color: #0d1220; border-bottom: 1dp #2a354d;
+}
+.file { color: #b8aaff; }
+.dirty { color: #f0b35a; }
+.separator { width: 1dp; height: 22dp; margin: 0 4dp; background-color: #2a354d; }
+.status { flex: 1; text-align: right; color: #99a7c1; white-space: nowrap; overflow: hidden; }
+.tool-label { color: #99a7c1; font-size: 11dp; }
+select.tool { width: 150dp; }
+.zoom { color: #99a7c1; font-size: 11dp; white-space: nowrap; }
+.panel { position: absolute; top: 40dp; bottom: 0; padding: 10dp; background-color: #121828; overflow-y: auto; }
+#left { left: 0; width: 260dp; border-right: 1dp #2a354d; }
+#right { right: 0; width: 300dp; border-left: 1dp #2a354d; }
+.title { margin: 14dp 0 6dp; color: #99a7c1; font-size: 11dp; font-weight: bold; }
+.title.clickable { cursor: pointer; }
+.title.clickable:hover { color: #e7edf8; }
+.muted { color: #99a7c1; font-size: 12dp; margin: 6dp 0; }
+
+button {
+    display: inline-block; padding: 3dp 9dp; margin: 0;
+    background-color: #222d44; border: 1dp #34435e; border-radius: 5dp;
+    color: #e7edf8; cursor: pointer; white-space: nowrap;
+}
+button:hover { background-color: #34425f; }
+button:active { background-color: #4b5a80; }
+button.disabled { color: #5d6880; }
+button.on { background-color: #4b3f8a; border-color: #b8aaff; }
+button.small { padding: 1dp 7dp; }
+
+input.text {
+    display: block; width: 100%; height: 24dp; padding: 3dp 6dp;
+    background-color: #0d1220; border: 1dp #34435e; border-radius: 4dp;
+}
+input.text:focus { border-color: #b8aaff; }
+
+/* Hierarchy. */
+.panel-head { position: relative; height: 26dp; margin-bottom: 6dp; }
+.head-title { position: absolute; left: 0; top: 4dp; color: #99a7c1; font-size: 11dp; font-weight: bold; }
+.panel-head button.add { position: absolute; right: 0; top: 0; }
+#tree { margin-bottom: 8dp; }
+.row { padding: 2dp 6dp; border-radius: 4dp; white-space: nowrap; overflow: hidden; cursor: pointer; }
+.row:hover { background-color: #222d44; }
+.row.selected { background-color: #4b3f8a; }
+.tools button { margin-right: 4dp; }
+
+/* "+ Add" menu. */
+#add-menu {
+    position: absolute; left: 8dp; top: 74dp; width: 250dp; padding: 8dp;
+    background-color: #161e30; border: 1dp #4b5a80; border-radius: 6dp;
+}
+.hint-line { margin: 4dp 0 2dp; font-size: 11dp; }
+#palette { max-height: 460dp; overflow-y: auto; }
+.group { margin: 8dp 0 2dp; color: #99a7c1; font-size: 11dp; font-weight: bold; }
+.menu-item { position: relative; padding: 3dp 8dp; border-radius: 4dp; cursor: pointer; }
+.menu-item:hover { background-color: #34425f; }
+.item-hint { position: absolute; right: 8dp; top: 3dp; color: #6f7c96; font-size: 11dp; }
+
+/* Breadcrumbs of the selection. */
+.crumbs { margin: 4dp 0 2dp; line-height: 1.6; }
+.crumb { color: #8a96ae; cursor: pointer; }
+.crumb:hover { color: #e7edf8; }
+.crumb.last { color: #e7edf8; font-weight: bold; }
+.crumb-sep { color: #4b5a80; }
+
+/* Inspector rows: label on the left, control in the middle, reset on the right. */
+.prop { position: relative; min-height: 24dp; margin-bottom: 4dp; padding-left: 96dp; padding-right: 26dp; }
+.prop-label { position: absolute; left: 0; top: 3dp; width: 92dp; color: #8a96ae; font-size: 12dp; white-space: nowrap; overflow: hidden; }
+.prop-label.set { color: #e7edf8; }
+/* Values set by style sheets, not by this element's inline style. */
+.prop.from-style input.text, .prop.from-style selectvalue { color: #7d8aa3; }
+.prop button.reset { position: absolute; right: 0; top: 1dp; padding: 0 6dp; }
+.length { position: relative; padding-right: 68dp; }
+.length select.unit { position: absolute; right: 0; top: 0; width: 64dp; }
+.color { position: relative; padding-left: 28dp; }
+.swatch { position: absolute; left: 0; top: 1dp; width: 22dp; height: 22dp; border: 1dp #34435e; border-radius: 4dp; }
+.attribute { position: relative; min-height: 24dp; margin-bottom: 4dp; padding-left: 96dp; padding-right: 54dp; }
+.attribute-name { position: absolute; left: 0; top: 3dp; width: 92dp; color: #c0acff; white-space: nowrap; overflow: hidden; }
+.attribute input.attribute-name { top: 0; color: #e7edf8; }
+.attribute-buttons { position: absolute; right: 0; top: 1dp; }
+
+/* Drop-down lists: RmlUi has no default style for them. */
+select {
+    display: block; width: 100%; height: 24dp; padding: 3dp 20dp 3dp 6dp;
+    background-color: #0d1220; border: 1dp #34435e; border-radius: 4dp; cursor: pointer;
+}
+select:hover { border-color: #4b5a80; }
+select selectvalue { display: block; height: 100%; white-space: nowrap; overflow: hidden; }
+/* A small triangle drawn with borders. RmlUi puts the arrow at the top right
+   corner of the content box: the negative right margin moves it into the
+   padding, the top margin centers it in the 16dp of content height. */
+select selectarrow {
+    width: 0; height: 0; margin: 6dp -12dp 0 0;
+    border-left: 4dp transparent; border-right: 4dp transparent; border-top: 5dp #8a96ae;
+}
+select selectbox {
+    margin-top: 2dp; padding: 3dp 0; background-color: #1a2236;
+    border: 1dp #4b5a80; border-radius: 4dp;
+}
+select selectbox option { display: block; padding: 3dp 8dp; cursor: pointer; }
+select selectbox option:hover, select selectbox option:checked { background-color: #34425f; }
+
+/* Overlays over the canvas. */
+#catcher { position: absolute; left: 260dp; right: 300dp; top: 40dp; bottom: 0; }
+#hover, #selection, #guide-x, #guide-y, #drop, #ghost, #measure, #screen-frame { position: absolute; pointer-events: none; }
+#screen-frame { border: 1dp #4b5a80; }
+#hover { border: 1dp #8fa3ff80; }
+#selection { border: 2dp #b8aaff; }
+#resize {
+    position: absolute; right: -6dp; bottom: -6dp; width: 10dp; height: 10dp;
+    background-color: #b8aaff; pointer-events: auto; cursor: resize;
+}
+#guide-x { width: 1dp; background-color: #ff5ea8; }
+#guide-y { height: 1dp; background-color: #ff5ea8; }
+#measure { padding: 1dp 5dp; background-color: #b8aaff; color: #0d1220; font-size: 11dp; border-radius: 3dp; }
+#drop { height: 2dp; background-color: #5ec8ff; }
+#drop.inside { background-color: #5ec8ff30; border: 1dp #5ec8ff; }
+#ghost { padding: 3dp 8dp; background-color: #4b3f8ae0; border: 1dp #b8aaff; border-radius: 4dp; }
+
+/* File picker. */
+#picker-backdrop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: #00000090; }
+#picker {
+    position: absolute; left: 50%; top: 80dp; width: 560dp; margin-left: -280dp; padding: 12dp;
+    background-color: #121828; border: 1dp #4b5a80; border-radius: 8dp;
+}
+#files { height: 360dp; overflow-y: auto; margin: 6dp 0; background-color: #0d1220; border-radius: 4dp; }
+.file-row { padding: 3dp 8dp; cursor: pointer; white-space: nowrap; }
+.file-row:hover { background-color: #34425f; }
+.picker-footer { position: relative; height: 26dp; }
+.picker-footer .muted { position: absolute; left: 0; top: 0; }
+.picker-footer button { position: absolute; right: 0; top: 0; }
+
+/* Class chips. */
+.chips { margin: 0 0 6dp 96dp; }
+.chip {
+    display: inline-block; margin: 0 4dp 4dp 0; padding: 1dp 8dp;
+    border: 1dp #34435e; border-radius: 10dp; color: #8a96ae; font-size: 11dp; cursor: pointer;
+}
+.chip:hover { border-color: #4b5a80; color: #e7edf8; }
+.chip.on { background-color: #4b3f8a; border-color: #b8aaff; color: #e7edf8; }
+
+/* Style sheets of the document. */
+.sheet { position: relative; padding: 3dp 30dp 3dp 6dp; margin-bottom: 4dp; background-color: #0d1220; border-radius: 4dp; }
+.sheet-name { color: #c0acff; white-space: nowrap; overflow: hidden; }
+.sheet button { position: absolute; right: 2dp; top: 2dp; }
+
+/* Context menu. */
+#context-menu {
+    position: absolute; width: 200dp; padding: 4dp 0;
+    background-color: #1a2236; border: 1dp #4b5a80; border-radius: 6dp;
+}
+.menu-row { position: relative; padding: 4dp 12dp; cursor: pointer; }
+.menu-row:hover { background-color: #34425f; }
+.menu-row.separated { border-top: 1dp #2a354d; margin-top: 3dp; padding-top: 6dp; }
+.shortcut { position: absolute; right: 12dp; color: #6f7c96; font-size: 11dp; }
+
+/* Dialogs. */
+.backdrop { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: #00000090; }
+.dialog {
+    position: absolute; left: 50%; top: 120dp; width: 440dp; margin-left: -220dp; padding: 14dp;
+    background-color: #121828; border: 1dp #4b5a80; border-radius: 8dp;
+}
+.dialog .title { margin-top: 0; }
+.dialog input.text { margin: 8dp 0; }
+.dialog-buttons { text-align: right; margin-top: 10dp; }
+.dialog-buttons button { margin-left: 6dp; }
+button.primary { background-color: #4b3f8a; border-color: #b8aaff; }
+
+input[type=checkbox] {
+    display: inline-block; width: 18dp; height: 18dp; margin-top: 3dp;
+    border: 2dp #64738f; border-radius: 4dp; background-color: #0d1220; cursor: pointer;
+}
+input[type=checkbox]:checked { background-color: #b396ff; border-color: #dfd2ff; }

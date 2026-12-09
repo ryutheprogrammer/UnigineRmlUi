@@ -1,0 +1,9 @@
+{
+	"vendor": "Ryutp",
+	"name": "RmlUi",
+	"version": "0.3.0",
+	"unigine": "2.22",
+	"plugin": "source/plugins/Ryutp/RmlUi",
+	"include": "include",
+	"data": "data/plugins/Ryutp/RmlUi"
+}
