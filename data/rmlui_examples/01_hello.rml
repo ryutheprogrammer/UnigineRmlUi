@@ -1,0 +1,18 @@
+<!-- 01. The smallest document: no C++ data, just markup and style.
+     C++: RmlUi::get()->load("rmlui_examples/01_hello.rml", window); -->
+<rml>
+<head>
+    <title>Hello</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        .hello { color: #b8aaff; font-size: 40dp; }
+    </style>
+</head>
+<body>
+    <div class="example box" style="width: 538dp; height: 200dp;">
+        <h1 style="font-size: 22dp;">Привет, RmlUi</h1>
+        <p class="hello" style="font-size: 40dp;">Hello!</p>
+        <p class="muted" style="font-size: 13dp;">Документ без привязки к C++. Поменяй текст в 01_hello.rml и сохрани — он перезагрузится сам.</p>
+    </div>
+</body>
+</rml>

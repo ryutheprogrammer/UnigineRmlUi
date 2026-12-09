@@ -1,0 +1,22 @@
+<!-- Status bar of the preview tool (source/tools/RmlUiPreview.cpp). -->
+<rml>
+<head>
+    <title>Preview</title>
+    <style>
+        * { box-sizing: border-box; }
+        div { display: block; }
+        body { width: 100%; height: 100%; margin: 0; font-family: Noto Sans; font-size: 13dp; color: #e7edf8; }
+        .bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 6dp 12dp; background-color: #0d1220e0; }
+        .path { color: #b8aaff; }
+        .hint { color: #99a7c1; }
+        .error { margin-bottom: 6dp; padding: 8dp 10dp; background-color: #5a1d27f0; border-radius: 6dp; white-space: pre-wrap; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="bar">
+        <div class="error" data-if="error != ''">{{error}}</div>
+        <span class="path">{{path}}</span>
+        <span class="hint"> · сохранение файла — перезагрузка · F5 — перезагрузить · F9 — отладчик</span>
+    </div>
+</body>
+</rml>

@@ -1,0 +1,34 @@
+/* Shared style of the examples. RmlUi has no browser defaults: block elements
+   must be declared as such. Sizes in dp scale with the window DPI. */
+* { box-sizing: border-box; }
+div, p, h1, h2, ul, li { display: block; }
+body {
+    width: 100%; height: 100%; margin: 0;
+    font-family: Noto Sans; font-size: 16dp; line-height: 1.4;
+    color: #e7edf8;
+}
+h1 { font-size: 22dp; font-weight: bold; margin-bottom: 4dp; }
+p { margin: 0 0 10dp; }
+.muted { color: #99a7c1; font-size: 13dp; }
+.box { background-color: #161e30e8; border: 1dp #2a354d; border-radius: 12dp; padding: 16dp; }
+.row { display: flex; align-items: center; gap: 10dp; margin: 8dp 0; }
+
+/* The example area right of the menu. */
+.example { position: absolute; left: 300dp; top: 20dp; width: 560dp; }
+
+button {
+    display: inline-block; padding: 8dp 14dp; margin-right: 6dp;
+    background-color: #222d44; border: 1dp #34435e; border-radius: 8dp;
+    color: #e7edf8; text-align: center; cursor: pointer;
+}
+button:hover { background-color: #34425f; }
+button:active { background-color: #4b5a80; }
+
+input.text { display: block; width: 100%; padding: 6dp 8dp; background-color: #0d1220; border: 1dp #34435e; border-radius: 6dp; }
+input[type=checkbox] { width: 20dp; height: 20dp; border: 2dp #64738f; border-radius: 4dp; background-color: #202a40; }
+input[type=checkbox]:checked { background-color: #b396ff; border-color: #dfd2ff; }
+input.range { display: block; width: 100%; height: 28dp; }
+input.range slidertrack { height: 6dp; margin-top: 11dp; background-color: #303d57; border-radius: 3dp; }
+input.range sliderprogress { height: 6dp; background-color: #ac8fff; border-radius: 3dp; }
+input.range sliderbar { width: 18dp; height: 18dp; margin-top: 5dp; background-color: #ece5ff; border-radius: 9dp; }
+input.range sliderarrowinc, input.range sliderarrowdec { display: none; }

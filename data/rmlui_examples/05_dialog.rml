@@ -1,0 +1,21 @@
+<!-- 05. A modal dialog: while it is visible, documents below it and the world
+     get no mouse input, and it keeps the keyboard / gamepad focus. -->
+<rml>
+<head>
+    <title>Dialog</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        body { background-color: #00000080; }
+        .dialog { position: absolute; left: 380dp; top: 160dp; width: 360dp; }
+        button { tab-index: auto; nav: auto; }
+        button:focus-visible { border-color: #b8aaff; background-color: #34425f; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="dialog box">
+        <h1>Точно выйти?</h1>
+        <button autofocus="" data-event-click="answer(false)">Нет</button>
+        <button data-event-click="answer(true)">Да</button>
+    </div>
+</body>
+</rml>

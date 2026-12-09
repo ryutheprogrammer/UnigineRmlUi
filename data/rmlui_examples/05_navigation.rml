@@ -1,0 +1,26 @@
+<!-- 05. Keyboard / gamepad navigation. The document gets the focus from C++
+     (document.focus()); then Tab, arrows, Enter work, and the gamepad too:
+     D-pad / stick = arrows, A = Enter, B = Esc, LB/RB = Shift+Tab / Tab. -->
+<rml>
+<head>
+    <title>Navigation</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        /* Only elements with tab-index / nav take part in navigation. */
+        button { tab-index: auto; nav: auto; display: block; width: 240dp; margin: 6dp 0; }
+        /* Highlight of the element focused from the keyboard or gamepad. */
+        button:focus-visible { border-color: #b8aaff; background-color: #34425f; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="example box">
+        <h1>Меню</h1>
+        <!-- autofocus: focused first when the document gets the focus. -->
+        <button autofocus="" data-event-click="choose('Новая игра')">Новая игра</button>
+        <button data-event-click="choose('Настройки')">Настройки</button>
+        <button data-event-click="quit">Выход…</button>
+        <p>Выбрано: {{chosen}}</p>
+        <p class="muted">F7 — отдать фокус меню / вернуть игре. Выход открывает модальный диалог.</p>
+    </div>
+</body>
+</rml>

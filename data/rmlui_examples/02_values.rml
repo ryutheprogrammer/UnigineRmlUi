@@ -1,0 +1,36 @@
+<!-- 02. Values: C++ fields shown in the document and edited by controls.
+     data-model="ui" connects the document to the C++ struct (ValuesUi). -->
+<rml>
+<head>
+    <title>Values</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        .meter { height: 12dp; background-color: #303d57; border-radius: 6dp; overflow: hidden; }
+        .fill { height: 100%; background-color: #e0566b; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="example box">
+        <h1>Значения</h1>
+
+        <!-- {{field}} prints a value; expressions are allowed. -->
+        <p>Очки: {{score}} (удвоенные: {{score * 2}})</p>
+
+        <!-- data-style-* sets a style property from an expression. -->
+        <p>Здоровье: {{health}}%</p>
+        <div class="meter"><div class="fill" data-style-width="health + '%'"/></div>
+
+        <!-- data-value / data-checked: two-way binding, the UI writes into C++. -->
+        <p>Имя:</p>
+        <input class="text" type="text" data-value="name"/>
+        <p>Привет, {{name}}!</p>
+
+        <div class="row"><input type="checkbox" data-checked="sound"/> Звук: {{sound ? 'вкл' : 'выкл'}}</div>
+        <p>Громкость: {{volume}}</p>
+        <input class="range" type="range" min="0" max="100" data-value="volume"/>
+
+        <!-- data-if shows an element only while the expression is true. -->
+        <p class="muted" data-if="volume > 80">Громко!</p>
+    </div>
+</body>
+</rml>

@@ -41,3 +41,12 @@
 
 # Debug builds are 60 MB each
 /bin/plugins/Ryutp/RmlUi/*_x64d.*
+
+# Example, preview and test documents and the scripts the README uses
+!/data/rmlui_examples/
+!/data/rmlui_preview/
+!/data/rmlui_tests/
+!/launch_debug.sh
+!/preview_rml.sh
+!/edit_rml.sh
+!/run_tests.sh

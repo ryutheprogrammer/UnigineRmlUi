@@ -1,0 +1,24 @@
+<!-- 03. Events: the document calls C++ functions declared with RML_EVENT. -->
+<rml>
+<head>
+    <title>Events</title>
+    <link type="text/rcss" href="common.rcss"/>
+</head>
+<body data-model="ui">
+    <div class="example box">
+        <h1>События</h1>
+        <p>Счётчик: {{counter}}</p>
+
+        <!-- data-event-click="name" calls RML_EVENT(name). -->
+        <button data-event-click="increment">+1</button>
+        <!-- Arguments: RML_EVENT(add, int). Numbers, strings and fields can be passed. -->
+        <button data-event-click="add(10)">+10</button>
+        <button data-event-click="reset">Сброс</button>
+        <!-- RML_EVENT(say, Unigine::String) -->
+        <button data-event-click="say('привет')">Сказать «привет»</button>
+
+        <p>Последнее сообщение: {{message}}</p>
+        <p class="muted">Другие события: data-event-mouseover, data-event-change, data-event-focus...</p>
+    </div>
+</body>
+</rml>

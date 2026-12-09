@@ -1,0 +1,23 @@
+#window { position: absolute; left: 520dp; top: 90dp; width: 420dp; }
+handle { display: block; cursor: move; drag: drag; }
+p { margin: 0 0 10dp; }
+.row { display: flex; align-items: center; gap: 10dp; margin: 10dp 0; }
+input[type=checkbox] { width: 20dp; height: 20dp; border: 2dp #64738f; border-radius: 4dp; background-color: #202a40; }
+input[type=checkbox]:checked { background-color: #b396ff; border-color: #dfd2ff; }
+.range { display: block; width: 100%; height: 28dp; margin-bottom: 10dp; }
+.range slidertrack { height: 6dp; margin-top: 11dp; background-color: #303d57; border-radius: 3dp; }
+.range sliderprogress { height: 6dp; background-color: #ac8fff; border-radius: 3dp; }
+.range sliderbar { width: 18dp; height: 18dp; margin-top: 5dp; background-color: #ece5ff; border-radius: 9dp; }
+.range sliderarrowinc, .range sliderarrowdec { display: none; }
+#list { height: 140dp; overflow-y: auto; background-color: #0d1220; border-radius: 6dp; margin-bottom: 10dp; }
+.item { padding: 6dp 10dp; }
+.item:hover { background-color: #222d44; }
+scrollbarvertical { width: 8dp; }
+scrollbarvertical sliderbar { background-color: #3a4766; border-radius: 4dp; }
+.buttons { text-align: right; margin-bottom: 8dp; }
+.item.selected { background-color: #34315a; color: #d8ccff; }
+.status { min-height: 22dp; color: #c0acff; margin-bottom: 6dp; }
+.item { tab-index: auto; nav: auto; }
+.item:focus-visible { background-color: #2b3550; }
+input.range:focus-visible sliderbar { background-color: #b8aaff; }
+input[type=checkbox]:focus-visible { border-color: #b8aaff; }

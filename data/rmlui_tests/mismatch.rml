@@ -1,0 +1,5 @@
+<!-- Used by the integration tests: does not match TestUi (unknown variable). -->
+<rml>
+<head><title>Mismatch</title></head>
+<body data-model="ui" style="font-family: Noto Sans;"><span>{{no_such_field}}</span></body>
+</rml>

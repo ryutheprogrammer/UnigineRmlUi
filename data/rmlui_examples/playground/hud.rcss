@@ -1,0 +1,10 @@
+#stats { position: absolute; left: 300dp; top: 20dp; width: 340dp; }
+.row { display: flex; align-items: center; gap: 10dp; margin-bottom: 6dp; }
+.meter { flex: 1; height: 10dp; background-color: #303d57; border-radius: 5dp; overflow: hidden; }
+.fill { height: 100%; }
+.hp { background-color: #e0566b; }
+.mp { background-color: #5f8cff; }
+#hotbar { position: absolute; bottom: 24dp; left: 0; right: 0; text-align: center; }
+#hotbar button { width: 84dp; height: 64dp; margin: 0 4dp; font-size: 14dp; }
+#hotbar button.active { background-color: #4b3f8a; border-color: #b8aaff; }
+.key { color: #99a7c1; font-size: 12dp; }

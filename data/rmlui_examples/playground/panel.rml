@@ -1,0 +1,26 @@
+<rml>
+<head>
+    <title>Panel</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <link type="text/rcss" href="panel.rcss"/>
+</head>
+<body data-model="ui">
+    <div id="window" class="box">
+        <handle class="title" move_target="window">Панель (документ 2) — тащи за заголовок</handle>
+        <p class="muted">Ввод с клавиатуры идёт в документ, по которому кликнули последним. Клик в мир снимает фокус.</p>
+        <input class="text" type="text" data-value="name"/>
+        <div class="row"><input type="checkbox" data-checked="flag"/> <span>Флажок: {{flag ? 'вкл' : 'выкл'}}</span></div>
+        <input class="range" type="range" min="0" max="100" data-value="power"/>
+        <div id="list">
+            <div class="item" data-for="row, i : rows" data-class-selected="row.selected" data-event-click="select(i)" data-event-focus="select(i)">{{row.text}}</div>
+        </div>
+        <div class="buttons">
+            <button data-event-click="add_row">Добавить</button>
+            <button data-event-click="remove_row">Удалить</button>
+            <button data-event-click="ok">OK</button>
+        </div>
+        <div class="status">{{status}}</div>
+        <div class="muted">F2 — скрыть · F5 — перечитать с диска · F4 — MSAA</div>
+    </div>
+</body>
+</rml>

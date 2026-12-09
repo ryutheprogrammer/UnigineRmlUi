@@ -1,0 +1,65 @@
+<!-- 09. An inventory in the style of Resident Evil: items of different sizes on a
+     grid of cells, moved with drag and drop.
+     - The cells are a list (data-for) that wraps, as in 08_grid. The items lie
+       on top of them: data-style puts each one at its cells (x, y, w, h from C++).
+     - "drag: clone" on an item: RmlUi drags a copy of it with the mouse. The
+       element under the mouse gets "dragover" / "dragout" and, on release,
+       "dragdrop"; the dragged item gets "dragstart" and "dragend".
+     - While dragging, the items stop catching the mouse (pointer-events: none),
+       so the cells under them report too. The rules (does it fit?) are in C++. -->
+<rml>
+<head>
+    <title>Drag and drop</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        .inventory { position: absolute; left: 300dp; top: 20dp; width: 600dp; }
+        /* 10 x 6 cells of 56dp: the width of the grid makes the rows. */
+        .grid { position: relative; display: flex; flex-wrap: wrap; width: 560dp; height: 336dp; margin: 12dp 0; }
+        .cell { position: relative; width: 56dp; height: 56dp; border: 1dp #2a354d; background-color: #0f1626; }
+        /* Highlighted cells are drawn over the items (z-index), see-through. */
+        .cell.fits { z-index: 1; background-color: #3fbf7a70; }
+        .cell.blocked { z-index: 1; background-color: #e0405a90; }
+
+        .item {
+            position: absolute; padding: 4dp 6dp; drag: clone; cursor: move;
+            border: 2dp #00000060; border-radius: 6dp;
+            font-family: Noto Sans; font-size: 12dp; line-height: 1.2; color: #ffffff;
+        }
+        .item:hover { border-color: #ffffffa0; }
+        .item.lifted { opacity: 0.3; }
+        /* The copy under the mouse. */
+        .item:drag { opacity: 0.9; border-color: #ffffff; }
+        .dragging .item { pointer-events: none; }
+        .weapon { background-color: #8a4b3a; }
+        .ammo { background-color: #8a7a3a; }
+        .heal { background-color: #3a7a5a; }
+        .key { background-color: #4a5a9a; }
+        .size { display: block; color: #ffffffa0; font-size: 11dp; }
+
+        .trash { display: inline-block; padding: 8dp 14dp; margin-right: 6dp; border: 1dp #7a2f3a; border-radius: 8dp; color: #d98a96; }
+        .dragging .trash:hover { background-color: #7a2f3a; color: #ffffff; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="inventory box" data-class-dragging="dragged >= 0">
+        <h1>Инвентарь</h1>
+        <p class="muted">Тащи предметы мышью, правый клик поворачивает. Предмет встаёт, только если все его клетки свободны.</p>
+        <div class="grid">
+            <div class="cell" data-for="cell, i : cells" data-class-fits="cell.state == 1" data-class-blocked="cell.state == 2"
+                 data-event-dragover="hover_cell(i)" data-event-dragout="leave_cell(i)" data-event-dragdrop="drop_cell(i)"></div>
+            <div class="item" data-for="item, i : items" data-class-lifted="i == dragged"
+                 data-class-weapon="item.kind == 'weapon'" data-class-ammo="item.kind == 'ammo'"
+                 data-class-heal="item.kind == 'heal'" data-class-key="item.kind == 'key'"
+                 data-style-left="item.x * 56 + 'dp'" data-style-top="item.y * 56 + 'dp'"
+                 data-style-width="item.w * 56 + 'dp'" data-style-height="item.h * 56 + 'dp'"
+                 data-event-dragstart="grab(i)" data-event-dragend="release" data-event-mousedown="press(i, ev.button)">
+                {{item.name}}<span class="size">{{item.w}} × {{item.h}}</span>
+            </div>
+        </div>
+        <p>{{info}}</p>
+        <div class="trash" data-event-dragdrop="discard">Выбросить (перетащи сюда)</div>
+        <button data-event-click="pick_up">Подобрать предмет</button>
+        <button data-event-click="arrange">Разложить</button>
+    </div>
+</body>
+</rml>

@@ -1,0 +1,21 @@
+<rml>
+<head>
+    <title>HUD</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <link type="text/rcss" href="hud.rcss"/>
+</head>
+<!-- The body covers the whole window but is transparent: clicks on empty space go to the world. -->
+<body data-model="ui">
+    <div id="stats" class="box">
+        <div class="title">HUD (документ 1)</div>
+        <div class="row">HP {{hp}} <div class="meter"><div class="fill hp" data-style-width="hp + '%'"/></div></div>
+        <div class="row">MP {{mp}} <div class="meter"><div class="fill mp" data-style-width="mp + '%'"/></div></div>
+        <div class="muted">F3 — поменять HUD и панель местами</div>
+    </div>
+    <div id="hotbar">
+        <button data-for="slot, i : slots" data-class-active="slot.active" data-event-click="use(i)">
+            <span class="key">{{i + 1}}</span><br/>{{slot.name}}
+        </button>
+    </div>
+</body>
+</rml>

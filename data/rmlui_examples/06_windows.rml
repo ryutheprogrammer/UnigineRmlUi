@@ -1,0 +1,18 @@
+<!-- 06. The same document type on two engine windows. Each window has its own
+     document instance; C++ connects them like any other game data. -->
+<rml>
+<head>
+    <title>Windows</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        .window-card { position: absolute; left: 20dp; top: 20dp; width: 400dp; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="window-card box">
+        <h1>{{title}}</h1>
+        <p>Общий счётчик: {{counter}}</p>
+        <button data-event-click="increment">+1 из этого окна</button>
+    </div>
+</body>
+</rml>

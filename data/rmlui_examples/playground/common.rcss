@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+div, p, h1, h2 { display: block; }
+body {
+    width: 100%; height: 100%; margin: 0;
+    font-family: Noto Sans; font-size: 16dp; line-height: 1.4;
+    color: #e7edf8;
+}
+.box { background-color: #161e30e0; border: 1dp #2a354d; border-radius: 12dp; padding: 16dp; }
+.title { font-size: 20dp; font-weight: bold; margin-bottom: 8dp; }
+.muted { color: #99a7c1; font-size: 13dp; }
+button { display: inline-block; background-color: #222d44; border: 1dp #34435e; border-radius: 8dp; padding: 8dp 14dp; color: #e7edf8; cursor: pointer; text-align: center; transition: background-color 0.12s; }
+button:hover { background-color: #34425f; }
+button:active { background-color: #4b5a80; }
+input.text { display: block; width: 100%; padding: 6dp 8dp; background-color: #0d1220; border: 1dp #34435e; border-radius: 6dp; }
+input.text:focus { border-color: #b8aaff; }
+
+/* Keyboard / gamepad navigation: Tab cycles "tab-index: auto", arrows follow "nav". */
+button, input { tab-index: auto; nav: auto; }
+/* Left/right stay inside text fields and sliders (caret, value). */
+input.text, input.range { nav: auto none auto none; }
+button:focus-visible { border-color: #b8aaff; background-color: #34425f; }
+input:focus-visible { border-color: #b8aaff; }

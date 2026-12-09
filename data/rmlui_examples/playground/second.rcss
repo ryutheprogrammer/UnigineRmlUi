@@ -1,0 +1,4 @@
+#card { position: absolute; left: 24dp; top: 24dp; right: 24dp; }
+p { margin: 0 0 10dp; }
+.buttons { margin: 12dp 0; }
+.buttons button { margin-right: 8dp; }

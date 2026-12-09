@@ -1,0 +1,22 @@
+<!-- The example browser: itself a bound document. -->
+<rml>
+<head>
+    <title>Examples</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <style>
+        .menu { position: absolute; left: 20dp; top: 20dp; bottom: 20dp; width: 260dp; overflow-y: auto; }
+        .entry { display: block; width: 100%; text-align: left; margin: 0 0 6dp; tab-index: auto; nav: auto; }
+        .entry.current { background-color: #4b3f8a; border-color: #b8aaff; }
+        .entry:focus-visible { border-color: #b8aaff; }
+        .description { margin-top: 10dp; }
+    </style>
+</head>
+<body data-model="ui">
+    <div class="menu box">
+        <h1>Примеры RmlUi</h1>
+        <button class="entry" data-for="entry, i : entries" data-class-current="i == current" data-event-click="open(i)">{{entry.title}}</button>
+        <p class="muted description">{{description}}</p>
+        <p class="muted">Код: source/examples/<br/>Разметка: data/rmlui_examples/<br/>Файлы перезагружаются при сохранении. F9 — отладчик.</p>
+    </div>
+</body>
+</rml>

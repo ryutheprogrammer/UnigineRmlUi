@@ -1,0 +1,19 @@
+<rml>
+<head>
+    <title>Second window</title>
+    <link type="text/rcss" href="common.rcss"/>
+    <link type="text/rcss" href="second.rcss"/>
+</head>
+<body data-model="ui">
+    <div id="card" class="box">
+        <div class="title">Документ во втором окне</div>
+        <p>{{message}}</p>
+        <p class="muted">Кликов: {{clicks}}</p>
+        <div class="buttons">
+            <button data-event-click="click">Клик → статус панели</button>
+            <button data-event-click="heal">Восстановить MP в HUD</button>
+        </div>
+        <div class="muted">F6 — открыть окно снова, если закрыто</div>
+    </div>
+</body>
+</rml>
